@@ -1,0 +1,18 @@
+{
+  "01": {
+    "nomi": "Bleach",
+    "yil": "2026",
+    "janr": "Jang",
+    "sifat": "720",
+    "qismlar": {
+      "2": {
+        "file_id": "BAACAgIAAxkBAAMFaWt_H5nqOd56dPBSNSPTSmPXeNIAAt-HAAKYnllL61QQLm26sgE4BA",
+        "sifat": "720"
+      },
+      "1": {
+        "file_id": "BAACAgIAAxkBAAMeaWuC6WD_DcOm1BthUnRekqMWrYgAAgeIAAKYnllLeSjWq9lG5G84BA",
+        "sifat": "720"
+      }
+    }
+  }
+}
