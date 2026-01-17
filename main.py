@@ -1,6 +1,3 @@
-"""
-main.py - Kino va anime tarqatuvchi bot (JSON asosida)
-"""
 import json
 import os
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
@@ -16,7 +13,7 @@ from config import BOT_TOKEN, ADMIN_ID, CHANNEL_ID
 
 MOVIES_FILE = "movies.json"
 
-# ==================== JSON YORDAMCHI FUNKSIYALAR ====================
+
 
 def load_movies():
     if not os.path.exists(MOVIES_FILE):
@@ -31,7 +28,6 @@ def save_movies(data):
 def format_kino_id(text: str) -> str:
     return text.strip().replace("#", "")
 
-# ==================== /START /HELP ====================
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
@@ -56,7 +52,6 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "Masalan: 01"
         )
 
-# ==================== POSTER QO‘YISH ====================
 
 POSTER_WAIT = {}
 
@@ -88,7 +83,6 @@ async def handle_poster_photo(update: Update, context: ContextTypes.DEFAULT_TYPE
 
     await update.message.reply_text(f"✅ Kino #{kino_id} uchun poster saqlandi")
 
-# ==================== VIDEO QABULI (ADMIN) ====================
 
 async def handle_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.message.from_user.id != ADMIN_ID:
@@ -128,7 +122,6 @@ async def handle_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.message.reply_text(f"✅ #{kino_id} | {qism}-qism qo‘shildi")
 
-# ==================== USER KINO RAQAMI ====================
 
 async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
     kino_id = format_kino_id(update.message.text)
@@ -172,7 +165,6 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text(info, reply_markup=markup, parse_mode="HTML")
 
-# ==================== QISM TUGMASI ====================
 
 async def handle_episode_button(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
@@ -191,7 +183,6 @@ async def handle_episode_button(update: Update, context: ContextTypes.DEFAULT_TY
         caption=f"▶️ {qism}-qism"
     )
 
-# ==================== DELETE ====================
 
 async def delete_anime(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.message.from_user.id != ADMIN_ID:
@@ -207,7 +198,6 @@ async def delete_anime(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text("❌ Topilmadi")
 
-# ==================== RUN ====================
 
 def main():
     app = Application.builder().token(BOT_TOKEN).build()
